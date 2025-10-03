@@ -13,6 +13,7 @@ import (
 	"github.com/docker/cagent/pkg/model/provider/gemini"
 	"github.com/docker/cagent/pkg/model/provider/openai"
 	"github.com/docker/cagent/pkg/model/provider/options"
+	openrouterp "github.com/docker/cagent/pkg/model/provider/openrouter"
 	"github.com/docker/cagent/pkg/tools"
 )
 
@@ -33,6 +34,11 @@ var ProviderAliases = map[string]Alias{
 	"azure": {
 		ApiType:     "openai",
 		TokenEnvVar: "AZURE_API_KEY",
+	},
+	"openrouter": {
+		ApiType:     "openai",
+		BaseURL:     "https://openrouter.ai/api/v1",
+		TokenEnvVar: "OPENROUTER_API_KEY",
 	},
 }
 
@@ -70,6 +76,8 @@ func New(ctx context.Context, cfg *latest.ModelConfig, env environment.Provider,
 	switch providerType {
 	case "openai":
 		return openai.NewClient(ctx, enhancedCfg, env, opts...)
+	case "openrouter":
+		return openrouterp.NewClient(ctx, enhancedCfg, env, opts...)
 
 	case "anthropic":
 		return anthropic.NewClient(ctx, enhancedCfg, env, opts...)
