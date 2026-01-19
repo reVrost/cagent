@@ -23,6 +23,7 @@ require (
 	github.com/labstack/echo/v4 v4.13.4
 	github.com/mark3labs/mcp-go v0.41.1
 	github.com/mattn/go-runewidth v0.0.16
+	github.com/revrost/go-openrouter v0.2.6
 	github.com/sashabaranov/go-openai v1.41.2
 	github.com/spf13/cobra v1.10.1
 	github.com/stretchr/testify v1.11.1
